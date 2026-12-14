@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A safe, fictional phishing-awareness training demo.">
+  <title>Cyber Safety — Training Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #202124;
+      background: #f2f5f9;
+      font: 16px/1.5 Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #d8dee8;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px #1d355710;
+    }
+
+    .banner {
+      margin-bottom: 22px;
+      padding: 12px;
+      color: #713b00;
+      background: #fff3cd;
+      border: 1px solid #f1d58a;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    h1 { margin: 0 0 8px; color: #2457a6; }
+    p { color: #4b5563; }
+
+    button {
+      padding: 11px 16px;
+      color: #fff;
+      background: #2457a6;
+      border: 0;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #193f7c; }
+    button:focus-visible { outline: 3px solid #8bb8ff; outline-offset: 3px; }
+
+    #lesson {
+      margin-top: 20px;
+      padding: 16px;
+      background: #eef5ff;
+      border-radius: 8px;
+    }
+
+    #lesson[hidden] { display: none; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="banner">TRAINING DEMO — fictional page; no information is collected.</div>
+    <h1>Northstar Club</h1>
+    <p>This pretend sign-in screen is for security-awareness training only.</p>
+    <p>Real services should never ask you to enter your password on a page reached through an unexpected link.</p>
+
+    <button id="showLesson" type="button" aria-controls="lesson">Show safety tips</button>
+
+    <section id="lesson" aria-live="polite" hidden>
+      <h2>Phishing ke warning signs</h2>
+      <ul>
+        <li>Link ka web address dhyan se check karo.</li>
+        <li>Unexpected message ke link se login karne ke bajaye official app/site khud kholo.</li>
+        <li>Urgency, threats, ya “account band ho jayega” jaise pressure par shak karo.</li>
+        <li>Password ya verification code kisi ko message/email mein mat bhejo.</li>
+        <li>Shak ho to apni IT/security team ko report karo.</li>
+      </ul>
+      <strong>Is demo mein login form nahi hai, aur koi data save ya transmit nahi hota.</strong>
+    </section>
+  </main>
+
+  <script>
+    const button = document.getElementById("showLesson");
+    const lesson = document.getElementById("lesson");
+
+    button.addEventListener("click", () => {
+      lesson.hidden = false;
+      button.disabled = true;
+      button.textContent = "Safety tips shown";
+    });
+  </script>
+</body>
+</html>
